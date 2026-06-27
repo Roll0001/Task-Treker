@@ -5,7 +5,7 @@ from django.views.generic import ListView
 
 class TaskListView(ListView):
     model = Task
-    template_name = 'tasks/task_list.html'
+    template_name = 'task_list.html'
     context_object_name = 'tasks'
 
 
