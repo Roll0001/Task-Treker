@@ -2,9 +2,20 @@
 
 {% block content %}
   <h1>Task Tracker</h1>
-  <ul>
+  <a href="{% url 'task_create' %}" class="btn btn-primary mb-3">Create New Task</a>
+  <div class="list-group">
     {% for task in tasks %}
-      <li>{{ task.title }} - {{ task.description }}</li>
+       <a href="{% url 'task_detail' task.pk %}" class="list-group-item list-group-item-action">{{ task.title }} 
+        {% if task.status == 'completed' %}
+          <span class="badge rounded-pill text-bg-success">{{ task.get_status_display }}</span>
+        {% elif task.status == 'in_progress' %}
+          <span class="badge rounded-pill text-bg-warning">{{ task.get_status_display }}</span>
+        {% else %}
+          <span class="badge rounded-pill text-bg-secondary">{{ task.get_status_display }}</span>
+        {% endif %}
+        <span class="text-primary small d-block ms-auto">{{ task.deadline }}</span>
+
+       </a>
     {% endfor %}
-  </ul>
+  </div>
 {% endblock %}

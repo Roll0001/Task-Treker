@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<h1>{{ task.title }}</h1>
+<p>{{ task.description }}</p>   
+<p>Status: {{ task.get_status_display }}</p>
+<p>Deadline: {{ task.deadline }}</p>
+<p>Created at: {{ task.created_at }}</p>
+<p>Updated at: {{ task.updated_at }}</p>
+
+<p>Author: {{ task.author.username }}</p>
+
+<a href="{% url 'task_update' task.pk %}" class="btn btn-primary">Edit Task</a>
+
+{% endblock %}
