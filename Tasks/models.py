@@ -11,6 +11,7 @@ class Task(models.Model):
     deadline = models.DateTimeField(null=True, blank=True)
 
     author = models.ForeignKey('auth.User', on_delete=models.CASCADE, related_name='tasks')
+    executors = models.ManyToManyField('auth.User', related_name='executed_tasks', blank=True)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -26,6 +27,8 @@ class Task(models.Model):
 class Comment(models.Model):
     task = models.ForeignKey(Task, on_delete=models.CASCADE, related_name='comments')
     author = models.ForeignKey('auth.User', on_delete=models.CASCADE, related_name='comments')
+    
+
     content = models.TextField(null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     file = models.FileField(upload_to='comments/', null=True, blank=True)
